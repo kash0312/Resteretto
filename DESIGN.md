@@ -1,14 +1,15 @@
 # Ristretto Coffee House
 
-Warm editorial café site with a utility flow for in-person meetups. The reference informs the warm paper, espresso ink, orange accents, and oversized editorial type. Original copy, layout and imagery define this café.
+The [MADY Café design concept](https://madylabs.xyz/concept-library/mady-cafe) defines the visual sequence. A full-bleed image and centred serif headline lead into the circular meetup action and orange address strip. A paper-toned story leads into the espresso menu board, a second full-width image, and a paper-toned visit section.
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| Paper | #f4e6cf | #231912 |
-| Surface | #fff3df | #302219 |
-| Ink | #2b170e | #fcf0df |
-| Accent | #a73a1c | #f5a77e |
+| Token | Value |
+| --- | --- |
+| Paper | #f3e5ce |
+| Ink | #28140c |
+| Orange | #e96529 |
+| Gold | #efb550 |
+| Espresso | #241108 |
 
-Display text uses a system old-style serif at 400. Body uses system sans at 400, with 500 reserved for controls. Content starts with menu access and directions. Supporting pages are reached through anchors. On narrow viewports, the hero and menu recompose into one column, with category buttons wrapping as a group. The meetup dialog keeps form fields in a single column at the narrowest widths.
+DM Sans at 400 and 500 carries body copy and controls. Playfair Display at 500 carries display headings. The hero’s gold phrase uses true 600 italic. The native scroll timeline shifts the architectural photo behind the stationary title and tracks page progress. Browsers without support and visitors using reduced motion receive the complete still layout.
 
-The hero photo responds to pointer position with bounded CSS perspective. Its resting pose is also the touch and reduced-motion presentation. Images are illustrative and do not document the café.
+The menu board provides verified café contact paths while an exact menu is unavailable. The atmosphere images are illustrative. The meetup planner shares dates and times in IST.

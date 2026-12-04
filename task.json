@@ -1,7 +1,7 @@
 {
   "tier": "new surface",
   "surfaces": ["café home", "menu contact", "visit", "meetup planner"],
-  "direction": "Warm editorial café with original imagery and restrained CSS perspective",
+  "direction": "Reference-led editorial café with full-bleed photography, oversized serif type and scroll depth",
   "acceptance": [
     "Verify venue identity and remove unrelated menu and prices",
     "Provide the café location, directions and contact information",

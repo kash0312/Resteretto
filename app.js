@@ -16,20 +16,6 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('ristretto-theme', preference); } catch {}
 });
 
-const art = document.querySelector('.hero-art');
-const photo = art.querySelector('.photo');
-const spatial = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-art.addEventListener('pointermove', (event) => {
-  if (!spatial.matches) return;
-  const bounds = art.getBoundingClientRect();
-  photo.style.setProperty('--rx', `${(0.5 - (event.clientY - bounds.top) / bounds.height) * 6}deg`);
-  photo.style.setProperty('--ry', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 8}deg`);
-});
-art.addEventListener('pointerleave', () => {
-  photo.style.removeProperty('--rx');
-  photo.style.removeProperty('--ry');
-});
-
 const venue = 'lucknow';
 const planner = get('planner');
 const form = get('meet-form');
@@ -73,7 +59,9 @@ function showPlan(title, day, hour) {
   return true;
 }
 
-get('open-planner').addEventListener('click', showForm);
+for (const trigger of document.querySelectorAll('[data-open-planner]')) {
+  trigger.addEventListener('click', showForm);
+}
 get('close-planner').addEventListener('click', () => planner.close());
 get('edit-meet').addEventListener('click', showForm);
 name.addEventListener('input', () => name.setCustomValidity(''));

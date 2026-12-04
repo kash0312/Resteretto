@@ -12,53 +12,73 @@
   document.documentElement.dataset.theme = savedTheme ||
     (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
+<link rel="preload" as="font" href="./assets/fonts/playfair.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead wrap">
-  <a class="brand" href="#top" aria-label="The Ristretto Coffee House home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13h15v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7zm15 1h2a3 3 0 0 1 0 6h-2M5 28h20M12 10c-3-3 3-3 0-7m6 7c-3-3 3-3 0-7"/></svg></span><span>Ristretto<small>Coffee House</small></span></a>
-  <nav aria-label="Main navigation"><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#meet">Meetups</a></nav>
-  <button id="theme" class="theme" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr">Dark theme</span></button>
+<div class="progress" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="brand" href="#top" aria-label="The Ristretto Coffee House home">Ristretto<span> Coffee House</span></a>
+  <nav aria-label="Main navigation"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <button id="theme" class="theme" type="button" aria-pressed="false" aria-label="Dark theme"><span aria-hidden="true">◐</span></button>
 </header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
+  <section class="hero scene" aria-labelledby="hero-title">
+    <img class="scene-image" src="./assets/room.jpg" alt="" width="1440" height="960" fetchpriority="high">
     <div class="hero-copy">
-      <p class="location"><span></span> Rajajipuram, Lucknow</p>
+      <p class="location">Rajajipuram, Lucknow</p>
       <h1 id="hero-title">The Ristretto <em>Coffee House</em></h1>
-      <p class="intro">Coffee and catch-ups on Meena Bakery Road.</p>
-      <div class="actions"><a class="button primary" href="#menu">Ask for the menu</a><a class="button secondary" href="#visit">Find the café</a></div>
+      <p class="intro">Coffee and company on Meena Bakery Road.</p>
     </div>
-    <figure class="hero-art">
-      <div class="photo">
-        <div class="photo-mount"><img src="./assets/coffee.jpg" alt="Cappuccino with latte art and a croissant on a walnut table" width="1440" height="960" fetchpriority="high"></div>
-        <span class="photo-edge" aria-hidden="true"></span>
-        <span class="photo-label">Meena Bakery Road</span>
+    <button class="orbit" type="button" data-open-planner>Plan a<br>meetup</button>
+  </section>
+
+  <div class="ribbon"><div class="wrap"><span>Meena Bakery Road</span><span>Rajajipuram, Lucknow</span><span>Open daily</span></div></div>
+
+  <section id="story" class="chapter wrap" aria-labelledby="story-title">
+    <div class="chapter-copy">
+      <h2 id="story-title">Make time <em>for coffee.</em></h2>
+      <p>Find The Ristretto Coffee House in Block C, Rajajipuram. Stop in for a coffee or pick a time to catch up with friends.</p>
+      <a class="text-link" href="#visit">Find the coffee house</a>
+    </div>
+    <figure class="chapter-art"><img src="./assets/coffee.jpg" alt="Illustration of a cappuccino and croissant on a walnut table" width="1440" height="960" loading="lazy"><figcaption>Illustrative photography</figcaption></figure>
+  </section>
+
+  <section id="menu" class="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-heading"><h2 id="menu-title">The <em>menu.</em></h2><p>Ask the café what’s available today and check current prices before visiting.</p></div>
+      <div class="menu-stage">
+        <div class="menu-board">
+          <a class="menu-row" href="tel:+918795753592"><span>Call for the menu<small>+91 87957 53592</small></span><span aria-hidden="true">↗</span></a>
+          <a class="menu-row" href="https://share.google/oaeaefCkOfkq6D5Ff"><span>View café listing<small>Google Maps</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+        <img class="menu-photo" src="./assets/coffee.jpg" alt="" width="1440" height="960" loading="lazy">
       </div>
-      <figcaption>Illustrative coffee photography</figcaption>
-    </figure>
-  </section>
-  <section id="menu" class="menu wrap" aria-labelledby="menu-title">
-    <div class="section-heading"><h2 id="menu-title">The menu</h2><p>Call the café for today’s menu and prices.</p></div>
-    <div class="menu-actions">
-      <a class="button primary" href="tel:+918795753592">Call the café</a>
-      <a class="button secondary" href="https://share.google/oaeaefCkOfkq6D5Ff">View café listing</a>
     </div>
   </section>
-  <section id="meet" class="meet wrap" aria-labelledby="meet-title">
-    <figure class="meet-art"><img src="./assets/room.jpg" alt="" loading="lazy" width="1440" height="960"><figcaption>Illustrative interior</figcaption></figure>
-    <div class="meet-copy"><h2 id="meet-title">Meet over coffee.</h2><p>Pick a time at Ristretto and send your guests the details.</p>
-      <button id="open-planner" class="button primary">Plan a meetup</button>
+
+  <section id="meet" class="mood scene" aria-labelledby="meet-title">
+    <img class="scene-image" src="./assets/room.jpg" alt="" width="1440" height="960" loading="lazy">
+    <div class="mood-copy">
+      <h2 id="meet-title">Meet over <em>coffee.</em></h2>
+      <p>Pick a time and share the details with your guests.</p>
+      <button class="button primary" type="button" data-open-planner>Plan a meetup</button>
       <p class="note">Meetup plans don’t reserve a table.</p>
     </div>
   </section>
+
   <section id="visit" class="visit wrap" aria-labelledby="visit-title">
-    <div><h2 id="visit-title">Come by.</h2><p>Meena Bakery Road, Block C, Rajajipuram<br>Lucknow, Uttar Pradesh 226017</p><a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Ristretto+Coffee+House%2C+Lucknow&amp;destination_place_id=ChIJ12Hm2cz9mzkRJCWY2wDa0Lo">Get directions</a></div>
-    <div><h3>Café hours</h3><p>Daily, 2:00–11:30 p.m.<br><a href="https://share.google/oaeaefCkOfkq6D5Ff">Check hours on Google</a></p><h3>Call the café</h3><p><a href="tel:+918795753592">+91 87957 53592</a></p></div>
+    <div><h2 id="visit-title">Find your <em>table.</em></h2><a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Ristretto+Coffee+House%2C+Lucknow&amp;destination_place_id=ChIJ12Hm2cz9mzkRJCWY2wDa0Lo">Get directions</a></div>
+    <div class="visit-details">
+      <div><h3>Address</h3><address>Meena Bakery Road, Block C, Rajajipuram<br>Lucknow, Uttar Pradesh 226017</address></div>
+      <div><h3>Café hours</h3><p>Daily, 2:00–11:30 p.m.<br><a href="https://share.google/oaeaefCkOfkq6D5Ff">Check hours on Google</a></p></div>
+      <div><h3>Call the café</h3><p><a href="tel:+918795753592">+91 87957 53592</a></p></div>
+    </div>
   </section>
 </main>
-<footer class="wrap"><span>The Ristretto Coffee House</span><a href="#top">Back to top</a></footer>
+<footer class="foot"><div class="wrap"><span>The Ristretto Coffee House</span><a href="#top">Back to top</a></div></footer>
 <dialog id="planner" aria-labelledby="planner-title">
   <div class="dialog-top"><h2 id="planner-title">Plan a meetup</h2><button type="button" class="theme" id="close-planner" aria-label="Close planner">×</button></div>
   <form id="meet-form">
