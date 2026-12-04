@@ -1,0 +1,13 @@
+{
+  "tier": "new surface",
+  "surfaces": ["café home", "menu contact", "visit", "meetup planner"],
+  "direction": "Warm editorial café with original imagery and restrained CSS perspective",
+  "acceptance": [
+    "Verify venue identity and remove unrelated menu and prices",
+    "Provide the café location, directions and contact information",
+    "Make the café contact and listing easy to reach from the menu section",
+    "Create, edit and reopen a shareable in-person meetup plan",
+    "Fit light and dark layouts at 320, 360, 390, 768, 1024 and 1440 CSS pixels and short landscape",
+    "Keep all content and controls usable with reduced motion"
+  ]
+}

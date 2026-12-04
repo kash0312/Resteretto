@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Find The Ristretto Coffee House in Rajajipuram, Lucknow. Check café hours, get directions, or plan a coffee meetup.">
+<title>The Ristretto Coffee House | Lucknow</title>
+<script>
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('ristretto-theme'); } catch {}
+  document.documentElement.dataset.theme = savedTheme ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead wrap">
+  <a class="brand" href="#top" aria-label="The Ristretto Coffee House home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13h15v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7zm15 1h2a3 3 0 0 1 0 6h-2M5 28h20M12 10c-3-3 3-3 0-7m6 7c-3-3 3-3 0-7"/></svg></span><span>Ristretto<small>Coffee House</small></span></a>
+  <nav aria-label="Main navigation"><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#meet">Meetups</a></nav>
+  <button id="theme" class="theme" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr">Dark theme</span></button>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="location"><span></span> Rajajipuram, Lucknow</p>
+      <h1 id="hero-title">The Ristretto <em>Coffee House</em></h1>
+      <p class="intro">Coffee and catch-ups on Meena Bakery Road.</p>
+      <div class="actions"><a class="button primary" href="#menu">Ask for the menu</a><a class="button secondary" href="#visit">Find the café</a></div>
+    </div>
+    <figure class="hero-art">
+      <div class="photo">
+        <div class="photo-mount"><img src="./assets/coffee.jpg" alt="Cappuccino with latte art and a croissant on a walnut table" width="1440" height="960" fetchpriority="high"></div>
+        <span class="photo-edge" aria-hidden="true"></span>
+        <span class="photo-label">Meena Bakery Road</span>
+      </div>
+      <figcaption>Illustrative coffee photography</figcaption>
+    </figure>
+  </section>
+  <section id="menu" class="menu wrap" aria-labelledby="menu-title">
+    <div class="section-heading"><h2 id="menu-title">The menu</h2><p>Call the café for today’s menu and prices.</p></div>
+    <div class="menu-actions">
+      <a class="button primary" href="tel:+918795753592">Call the café</a>
+      <a class="button secondary" href="https://share.google/oaeaefCkOfkq6D5Ff">View café listing</a>
+    </div>
+  </section>
+  <section id="meet" class="meet wrap" aria-labelledby="meet-title">
+    <figure class="meet-art"><img src="./assets/room.jpg" alt="" loading="lazy" width="1440" height="960"><figcaption>Illustrative interior</figcaption></figure>
+    <div class="meet-copy"><h2 id="meet-title">Meet over coffee.</h2><p>Pick a time at Ristretto and send your guests the details.</p>
+      <button id="open-planner" class="button primary">Plan a meetup</button>
+      <p class="note">Meetup plans don’t reserve a table.</p>
+    </div>
+  </section>
+  <section id="visit" class="visit wrap" aria-labelledby="visit-title">
+    <div><h2 id="visit-title">Come by.</h2><p>Meena Bakery Road, Block C, Rajajipuram<br>Lucknow, Uttar Pradesh 226017</p><a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Ristretto+Coffee+House%2C+Lucknow&amp;destination_place_id=ChIJ12Hm2cz9mzkRJCWY2wDa0Lo">Get directions</a></div>
+    <div><h3>Café hours</h3><p>Daily, 2:00–11:30 p.m.<br><a href="https://share.google/oaeaefCkOfkq6D5Ff">Check hours on Google</a></p><h3>Call the café</h3><p><a href="tel:+918795753592">+91 87957 53592</a></p></div>
+  </section>
+</main>
+<footer class="wrap"><span>The Ristretto Coffee House</span><a href="#top">Back to top</a></footer>
+<dialog id="planner" aria-labelledby="planner-title">
+  <div class="dialog-top"><h2 id="planner-title">Plan a meetup</h2><button type="button" class="theme" id="close-planner" aria-label="Close planner">×</button></div>
+  <form id="meet-form">
+    <p>The Ristretto Coffee House, Meena Bakery Road. Enter the date and time in India Standard Time.</p>
+    <label for="meet-name">Meetup name</label><input id="meet-name" name="title" maxlength="80" required placeholder="Coffee catch-up">
+    <div class="date-grid">
+      <div><label for="meet-date">Date</label><input id="meet-date" name="date" required type="date"></div>
+      <div><label for="meet-time">Time</label><input id="meet-time" name="time" required type="time"></div>
+    </div>
+    <button class="button primary" type="submit">Create meetup plan</button>
+  </form>
+  <div id="meet-result" hidden>
+    <p id="meet-summary" tabindex="-1"></p>
+    <label for="invite">Shareable plan</label><input id="invite" readonly>
+    <div class="actions"><button id="copy-invite" class="button primary">Copy link</button><button id="edit-meet" class="button secondary">Edit plan</button></div>
+    <p class="note">This link shares the plan. It doesn’t book a table.</p>
+  </div>
+  <p id="planner-status" role="status"></p>
+</dialog>
+</body>
+</html>
