@@ -62,6 +62,22 @@ function showPlan(title, day, hour) {
 for (const trigger of document.querySelectorAll('[data-open-planner]')) {
   trigger.addEventListener('click', showForm);
 }
+get('copy-address').addEventListener('click', async () => {
+  const address = get('footer-address');
+  const feedback = get('address-status');
+  feedback.textContent = '';
+  try {
+    await navigator.clipboard.writeText(address.textContent.trim());
+    feedback.textContent = 'Address copied.';
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(address);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = 'Address selected. Copy it to share.';
+  }
+});
 get('close-planner').addEventListener('click', () => planner.close());
 get('edit-meet').addEventListener('click', showForm);
 name.addEventListener('input', () => name.setCustomValidity(''));

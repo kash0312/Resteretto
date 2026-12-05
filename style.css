@@ -108,7 +108,32 @@ figcaption {margin-top:8px;color:var(--muted);font-size:.875rem}
 .visit-details address {font-style:normal}
 .visit-details p,.visit-details address {margin-top:4px;overflow-wrap:anywhere}
 .foot {background:var(--espresso);color:var(--cream)}
-.foot .wrap {display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px max(16px,env(safe-area-inset-bottom));font-size:.875rem}
+.foot .wrap {padding-block:clamp(24px,5vw,64px) max(12px,env(safe-area-inset-bottom))}
+.foot-main {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border:1px solid #94705b;border-radius:14px}
+.foot-invitation,.foot-visit {padding:clamp(20px,4vw,56px)}
+.foot-invitation {border-radius:13px 0 0 13px;background:linear-gradient(90deg,#241108f2,#241108a8),url('./assets/coffee.jpg') 75% center / cover}
+.foot h2 {font-size:clamp(2.6rem,6vw,6rem)}
+.foot h2 em,.foot-credit span {color:var(--gold)}
+.foot-invitation p {margin-block:12px 20px;color:#e4cbb5}
+.foot-visit {align-self:center}
+.foot-visit h3 {font-family:var(--display);font-size:1.5rem}
+.foot-visit address {margin-block:8px 12px;max-width:28ch;color:#e4cbb5;font-style:normal;overflow-wrap:anywhere}
+.foot-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.foot-actions a:first-child {padding-left:0}
+.foot .foot-meet {background:var(--gold);color:var(--espresso);border-radius:8px}
+.foot .foot-meet:hover {background:var(--cream)}
+.foot .foot-copy {background:transparent;color:var(--gold);border-color:#c19d6b;border-radius:8px}
+.foot .foot-copy:hover {background:#4a2917}
+.foot :is(a,button):focus-visible {outline-color:var(--gold)}
+.foot-feedback {min-height:1.5em;margin-top:4px;color:var(--gold);font-size:.875rem}
+.foot-end {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;padding-block:8px}
+.foot-credit {border-top:1px solid #94705b;text-align:center;font-size:.875rem}
+.foot-credit a {gap:.3em}
+@media (max-width:760px) {
+  .foot-main {grid-template-columns:1fr}
+  .foot-invitation {border-radius:13px 13px 0 0}
+  .foot-visit {border-top:1px solid #94705b}
+}
 .button {display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:8px 18px;border:1px solid transparent;border-radius:2px;text-decoration:none;font-weight:500;transition:background-color 160ms ease-out,transform 160ms ease-out}
 .button:active {transform:translateY(1px)}
 .primary {background:var(--accent);color:var(--on-accent)}
